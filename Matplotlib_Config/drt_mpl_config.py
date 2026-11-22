@@ -47,8 +47,9 @@ try:
     
         # AXES
         "axes.linewidth": 0.5,
-        "axes.labelsize": 5.25,
+        "axes.labelsize": 6,
         "axes.titlesize": 6,
+        "figure.labelsize": 20,
     
         # TICKS
         "xtick.labelsize": 5.25,
