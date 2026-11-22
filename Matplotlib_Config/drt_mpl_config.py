@@ -38,7 +38,17 @@ try:
         "patch.linewidth": 0.5,
     
         # BOXPLOT
+        "boxplot.flierprops.marker": "o",
+        "boxplot.flierprops.markersize": global_markersize*.8,
+        "boxplot.flierprops.markerfacecolor": "k",
+        "boxplot.flierprops.markeredgecolor": "k",
+        "boxplot.flierprops.markeredgewidth": 0.0,
         "boxplot.meanprops.markersize": global_markersize*.8,
+        "boxplot.boxprops.linewidth": 0.5,
+        "boxplot.whiskerprops.linewidth": 0.5,
+        "boxplot.capprops.linewidth": 0.5,
+        "boxplot.medianprops.linewidth": 0.5,
+        "boxplot.medianprops.color": "k",
           
     
         # FONT
