@@ -47,7 +47,7 @@ try:
     
         # AXES
         "axes.linewidth": 0.5,
-        "axes.labelsize": 6,
+        "axes.labelsize": 5.25,
         "axes.titlesize": 6,
     
         # TICKS
