@@ -256,7 +256,7 @@ def dt_save_fig(fig_obj, save_name_loc, formats=('jpeg','svg')):
     saved = []
     for f in formats:
         final_file = f'{save_name_loc}.{f}'
-        fig_obj.savefig(final_file, bbox_inches='tight')
+        fig_obj.savefig(final_file, bbox_inches='tight',backend='cairo')
         saved.append(final_file)
     return saved
 
