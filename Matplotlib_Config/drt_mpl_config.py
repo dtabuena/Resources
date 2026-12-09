@@ -242,23 +242,48 @@ def desaturate_cmap(name, cmap, saturation_scale=0.5, value_boost=0.1):
     return result
 
 
-def dt_save_fig(fig_obj, save_name_loc, formats=('jpeg','svg')):
-    """
-    Save one figure to the same path stem in several formats.
+import importlib.util
 
-    fig_obj : matplotlib Figure to write.
-    save_name_loc : path stem, directory plus base file name, without an extension.
-        The directory must already exist; savefig does not create it.
-    formats : file extensions to write, one file each.
+if importlib.util.find_spec('cairo') is None:
+    print('Pycairo Missing Shading and fills may not export correctly')
 
-    Returns the list of paths written, in the order of formats.
-    """
-    saved = []
-    for f in formats:
-        final_file = f'{save_name_loc}.{f}'
-        fig_obj.savefig(final_file, bbox_inches='tight',backend='cairo')
-        saved.append(final_file)
-    return saved
+    def dt_save_fig(fig_obj, save_name_loc, formats=('jpeg', 'svg')):
+        """
+        Save one figure to the same path stem in several formats.
+
+        fig_obj : matplotlib Figure to write.
+        save_name_loc : path stem, directory plus base file name, without an extension.
+            The directory must already exist; savefig does not create it.
+        formats : file extensions to write, one file each.
+
+        Returns the list of paths written, in the order of formats.
+        """
+        saved = []
+        for file_format in formats:
+            final_file = f'{save_name_loc}.{file_format}'
+            fig_obj.savefig(final_file, bbox_inches='tight')
+            saved.append(final_file)
+        return saved
+
+else:
+
+    def dt_save_fig(fig_obj, save_name_loc, formats=('jpeg', 'svg')):
+        """
+        Save one figure to the same path stem in several formats.
+
+        fig_obj : matplotlib Figure to write.
+        save_name_loc : path stem, directory plus base file name, without an extension.
+            The directory must already exist; savefig does not create it.
+        formats : file extensions to write, one file each.
+
+        Returns the list of paths written, in the order of formats.
+        """
+        saved = []
+        for file_format in formats:
+            final_file = f'{save_name_loc}.{file_format}'
+            fig_obj.savefig(final_file, bbox_inches='tight', backend='cairo')
+            saved.append(final_file)
+        return saved
 
 def show_legend_figure(source_figure, number_of_columns=None, legend_title=None):
     handle_by_label = {}
