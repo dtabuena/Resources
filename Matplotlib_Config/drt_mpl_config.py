@@ -242,7 +242,7 @@ def desaturate_cmap(name, cmap, saturation_scale=0.5, value_boost=0.1):
     return result
 
 
-import importlib.util
+
 
 if importlib.util.find_spec('cairo') is None:
     print('Pycairo Missing Shading and fills may not export correctly')
