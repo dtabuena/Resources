@@ -242,7 +242,7 @@ def desaturate_cmap(name, cmap, saturation_scale=0.5, value_boost=0.1):
     return result
 
 
-
+cairo_formats = ('png', 'pdf', 'ps', 'svg', 'svgz', 'raw', 'rgba')
 
 if importlib.util.find_spec('cairo') is None:
     print('Pycairo Missing Shading and fills may not export correctly')
@@ -281,7 +281,10 @@ else:
         saved = []
         for file_format in formats:
             final_file = f'{save_name_loc}.{file_format}'
-            fig_obj.savefig(final_file, bbox_inches='tight', backend='cairo')
+            if file_format in cairo_formats:
+                fig_obj.savefig(final_file, bbox_inches='tight', backend='cairo')
+            else:
+                fig_obj.savefig(final_file, bbox_inches='tight')
             saved.append(final_file)
         return saved
 
