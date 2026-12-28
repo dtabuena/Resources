@@ -303,7 +303,8 @@ def show_legend_figure(source_figure, number_of_columns=None, legend_title=None)
 """
 Some Fonts
 """
-font_list = ['Helvetica','arial','Helvetica-Bold','Helvetica-BoldOblique','Helvetica-Oblique']
+font_list = ['arial','arial_italic.ttf','arial_bold.ttf','arial_bold_italic.ttf',
+             'Helvetica','Helvetica-Bold','Helvetica-BoldOblique','Helvetica-Oblique']
 for font in font_list:
     try:
         _ = urllib.request.urlretrieve(f'https://github.com/dtabuena/Resources/raw/main/Fonts/{font}.ttf',f'{font}.ttf')
