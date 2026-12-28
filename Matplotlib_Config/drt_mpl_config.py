@@ -303,14 +303,15 @@ def show_legend_figure(source_figure, number_of_columns=None, legend_title=None)
 """
 Some Fonts
 """
-font_list = ['arial','arial_italic.ttf','arial_bold.ttf','arial_bold_italic.ttf',
+font_list = ['arial','arial_italic','arial_bold','arial_bold_italic',
              'Helvetica','Helvetica-Bold','Helvetica-BoldOblique','Helvetica-Oblique']
+FONT_HOST = 'https://raw.githubusercontent.com/dtabuena/Resources/main/Fonts/'
 for font in font_list:
     try:
-        _ = urllib.request.urlretrieve(f'https://github.com/dtabuena/Resources/raw/main/Fonts/{font}.ttf',f'{font}.ttf')
+        _ = urllib.request.urlretrieve(f'{FONT_HOST}{font}.ttf',f'{font}.ttf')
         fm.fontManager.addfont(f'./{font}.ttf')
-    except:
-        print(f"{font} failed")
+    except Exception as font_error:
+        print(f"{font} failed: {font_error}")
 
 
 
